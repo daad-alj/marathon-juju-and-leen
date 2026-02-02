@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juju & Lenai — 10KM Legends ✨</title>
+
+  <style>
+    .btnLink{
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 900;
+  letter-spacing: .01em;
+  box-shadow: 0 12px 30px rgba(31,35,48,.12);
+  background: linear-gradient(135deg, rgba(255,209,102,.92), rgba(45,212,191,.72));
+  color:#0b1220;
+  border: 1px solid rgba(255,255,255,.85);
+  transition: transform .12s ease, opacity .12s ease;
+}
+.btnLink:hover{ transform: translateY(-2px); }
+.btnLink:active{ transform: translateY(0px); opacity:.92; }
+
+    :root{
+      --bg1:#fff1f6;
+      --bg2:#eef7ff;
+      --ink:#1f2330;
+      --muted:#5a6275;
+      --card:#ffffffcc;
+      --stroke:#ffffff;
+      --shadow: 0 18px 50px rgba(31,35,48,.18);
+      --r1:#ff4d8d;
+      --r2:#7c5cff;
+      --r3:#2dd4bf;
+      --r4:#ffd166;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      min-height:100vh;
+      overflow-x:hidden;
+      background:
+        radial-gradient(1000px 700px at 10% 10%, #ffe0ec 0%, transparent 60%),
+        radial-gradient(900px 650px at 95% 20%, #dff0ff 0%, transparent 60%),
+        radial-gradient(900px 650px at 30% 100%, #e7fff9 0%, transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    /* Floating confetti dots */
+    .confetti{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+      filter: blur(.2px);
+    }
+    .dot{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:999px;
+      opacity:.85;
+      animation: float 10s linear infinite;
+    }
+    @keyframes float{
+      from{ transform: translateY(110vh) rotate(0deg); }
+      to{ transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-top: 10px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(31,35,48,.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-weight:700;
+    }
+    .pulse{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg, var(--r1), var(--r2));
+      box-shadow: 0 0 0 rgba(255,77,141,.5);
+      animation:pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(255,77,141,.55); }
+      70%{ box-shadow: 0 0 0 12px rgba(255,77,141,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(255,77,141,0); }
+    }
+
+    .hero{
+      margin-top: 18px;
+      padding: 26px 22px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.35), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(124,92,255,.25), transparent 60%);
+      border-radius: 50%;
+      transform: rotate(10deg);
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(30px, 4.2vw, 56px);
+      line-height:1.05;
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(31,35,48,.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .titleRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .titleRow h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .pill{
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,77,141,.18), rgba(124,92,255,.16));
+      border: 1px solid rgba(255,255,255,.8);
+    }
+
+    /* Trophy */
+    .trophy{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      aspect-ratio: 16/11;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,209,102,.55), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(45,212,191,.35), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.55));
+      border: 1px solid rgba(255,255,255,.95);
+      overflow:hidden;
+      position:relative;
+    }
+    .trophy span{
+      font-size: clamp(52px, 8vw, 86px);
+      filter: drop-shadow(0 8px 18px rgba(31,35,48,.15));
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-6px); }
+    }
+
+    /* Stats */
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat{
+      border-radius: 18px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(255,255,255,.9);
+      background: rgba(255,255,255,.72);
+    }
+    .stat b{
+      display:block;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .stat small{
+      color: var(--muted);
+      font-weight: 700;
+    }
+    @media (max-width: 520px){
+      .stats{ grid-template-columns: 1fr; }
+    }
+
+    /* Buttons */
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 14px;
+    }
+
+
+
+    button{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      letter-spacing: .01em;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      box-shadow: 0 12px 30px rgba(31,35,48,.14);
+    }
+    button:hover{ transform: translateY(-2px); }
+    button:active{ transform: translateY(0px); opacity:.92; }
+
+    .btn1{
+      color:#fff;
+      background: linear-gradient(135deg, var(--r1), var(--r2));
+    }
+    .btn2{
+      color:#0b1220;
+      background: linear-gradient(135deg, rgba(255,209,102,.92), rgba(45,212,191,.72));
+    }
+    .btn3{
+      color:#0b1220;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: 0 12px 30px rgba(31,35,48,.10);
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.95);
+      padding: 12px 14px;
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(31,35,48,.18);
+      font-weight: 800;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      max-width: 92vw;
+      text-align:center;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    footer{
+      margin-top: 16px;
+      color: var(--muted);
+      text-align:center;
+      font-weight: 700;
+      font-size: 13px;
+      opacity:.9;
+    }
+
+    /* Cute sparkles */
+    .sparkle{
+      position:absolute;
+      font-size: 18px;
+      opacity:.85;
+      animation: twinkle 1.6s infinite ease-in-out;
+    }
+    @keyframes twinkle{
+      0%,100%{ transform: scale(1); opacity:.8; }
+      50%{ transform: scale(1.25); opacity:1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- confetti dots -->
+  <div class="confetti" id="confetti"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="badge">
+        <span class="pulse"></span>
+        Riyadh Marathon Vibes ✨
+      </div>
+      <div class="badge" title="10KM finishers">
+        🏅 10KM Finishers
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="sparkle" style="top:18px; left:18px;">✨</span>
+      <span class="sparkle" style="top:26px; right:22px; animation-delay:.2s;">💫</span>
+      <span class="sparkle" style="bottom:18px; right:28px; animation-delay:.4s;">✨</span>
+
+      <h1>Juju & Lenai<br/>did the 10KM! 🏁</h1>
+      <p class="sub">
+        Big energy. Strong legs. Bigger pride. This page is your tiny internet trophy for finishing
+        the Riyadh Marathon 10KM — we’re celebrating you both so loudly 💗
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="titleRow">
+            <h2>✨ Why you’re iconic</h2>
+            <span class="pill">Certified Legends</span>
+          </div>
+
+          <ul style="margin:0; padding-left: 18px; line-height:1.8; color:var(--ink); font-weight:700;">
+            <li>10KM completed ✅</li>
+            <li>Discipline + consistency 🧠</li>
+            <li>Strong minds, stronger hearts 💖</li>
+            <li>Proof you can do hard things 💪</li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat">
+              <b>10,000</b>
+              <small>meters conquered</small>
+            </div>
+            <div class="stat">
+              <b>1</b>
+              <small>huge milestone</small>
+            </div>
+            <div class="stat">
+              <b>∞</b>
+              <small>proud of you</small>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn1" id="cheerBtn">Tap for a cheer 🎉</button>
+            <button class="btn2" id="confettiBtn">More confetti ✨</button>
+            <button class="btn3" id="copyBtn">Copy a message 💌</button>
+
+            <a class="btnLink" href="gallery.html">Open the Orange Gallery 🍊</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="titleRow">
+            <h2>🏆 Finish-line moment</h2>
+            <span class="pill">Sparkly Edition</span>
+          </div>
+
+          <div class="trophy" aria-label="Trophy">
+            <span>🏆</span>
+          </div>
+
+          <p style="margin:12px 2px 0; color:var(--muted); font-weight:700; line-height:1.6;">
+            Today’s vibe: <b style="color:var(--ink);">“We finished 10KM. What’s next?”</b><br/>
+            (Answer: snacks + selfies + rest 😌📸)
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        Made with 💗 for Juju & Lenai • Open this page and celebrate forever ✨
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied! 💌</div>
+
+  <script>
+    // Create floating confetti dots
+    const confetti = document.getElementById("confetti");
+    const colors = ["#ff4d8d","#7c5cff","#2dd4bf","#ffd166","#60a5fa","#fb7185"];
+
+    function addDots(count = 36){
+      for(let i=0;i<count;i++){
+        const d = document.createElement("div");
+        d.className = "dot";
+        const size = Math.floor(Math.random()*10) + 6;
+        d.style.width = size + "px";
+        d.style.height = size + "px";
+        d.style.left = Math.random()*100 + "vw";
+        d.style.animationDuration = (Math.random()*6 + 6) + "s";
+        d.style.animationDelay = (Math.random()*-8) + "s";
+        d.style.background = colors[Math.floor(Math.random()*colors.length)];
+        d.style.opacity = (Math.random()*0.4 + 0.55).toFixed(2);
+        confetti.appendChild(d);
+      }
+    }
+    addDots(44);
+
+    // Toast helper
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 1500);
+    }
+
+    // Buttons
+    document.getElementById("cheerBtn").addEventListener("click", () => {
+      const cheers = [
+        "WOOOO! Juju & Lenai, you ATE that 10KM 🏁🔥",
+        "Legend behavior only 😤🏆",
+        "10KM? Light work. Proud of you both 💗",
+        "Finish-line glow is REAL ✨✨✨",
+        "Riyadh Marathon who? It’s Juju & Lenai’s era 💫"
+      ];
+      showToast(cheers[Math.floor(Math.random()*cheers.length)]);
+    });
+
+    document.getElementById("confettiBtn").addEventListener("click", () => {
+      addDots(18);
+      showToast("More confetti deployed ✨🎉");
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = "Juju & Lenai!!! I’m sooo proud of you both for finishing the Riyadh Marathon 10KM 🏁💗 You’re literally inspiring 😭✨";
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Message copied 💌");
+      }catch(e){
+        // Fallback if clipboard permission fails
+        showToast("Copy manually: " + text);
+      }
+    });
+  </script>
+</body>
+</html>

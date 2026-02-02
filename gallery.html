@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juju & Lenai — Orange Victory Gallery 🍊</title>
+
+  <style>
+    :root{
+      --bg1:#fff3e6;
+      --bg2:#fffaf3;
+      --ink:#1f2330;
+      --muted:#6b7280;
+      --card: rgba(255,255,255,.82);
+      --stroke: rgba(255,255,255,.95);
+      --shadow: 0 18px 50px rgba(31,35,48,.16);
+
+      --o1:#ff6a00;
+      --o2:#ff8a00;
+      --o3:#ffb703;
+      --o4:#ffd6a5;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      min-height:100vh;
+      overflow-x:hidden;
+      background:
+        radial-gradient(900px 650px at 12% 15%, rgba(255,138,0,.25), transparent 60%),
+        radial-gradient(850px 650px at 92% 25%, rgba(255,183,3,.22), transparent 60%),
+        radial-gradient(900px 650px at 30% 100%, rgba(255,106,0,.18), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    .wrap{
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* Orange confetti */
+    .confetti{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .chip{
+      position:absolute;
+      width:12px; height:12px;
+      border-radius: 6px;
+      opacity:.85;
+      animation: float 11s linear infinite;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.08));
+    }
+    @keyframes float{
+      from{ transform: translateY(110vh) rotate(0deg); }
+      to{ transform: translateY(-20vh) rotate(520deg); }
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 14px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border:1px solid var(--stroke);
+      box-shadow: 0 10px 30px rgba(31,35,48,.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-weight: 900;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--o1), var(--o2));
+      box-shadow: 0 0 0 rgba(255,106,0,.5);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(255,106,0,.55); }
+      70%{ box-shadow: 0 0 0 12px rgba(255,106,0,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(255,106,0,0); }
+    }
+
+    .hero{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      right:-120px;
+      top:-140px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,106,0,.35), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(255,183,3,.25), transparent 60%);
+      transform: rotate(10deg);
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(28px, 4.2vw, 52px);
+      letter-spacing: -0.02em;
+      line-height:1.06;
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+      line-height:1.6;
+      max-width: 70ch;
+    }
+
+    .nav{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      position:relative;
+      z-index:2;
+    }
+
+    a.btn{
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      letter-spacing:.01em;
+      box-shadow: 0 12px 28px rgba(31,35,48,.14);
+      transition: transform .12s ease, opacity .12s ease;
+      border: 1px solid rgba(255,255,255,.85);
+    }
+    a.btn:hover{ transform: translateY(-2px); }
+    a.btn:active{ transform: translateY(0px); opacity:.92; }
+    .primary{ color:#fff; background: linear-gradient(135deg, var(--o1), var(--o2)); }
+    .soft{ color:#0b1220; background: linear-gradient(135deg, rgba(255,183,3,.9), rgba(255,214,165,.95)); }
+    .ghost{ color:#0b1220; background: rgba(255,255,255,.9); }
+
+    /* Gallery grid */
+    .grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .span6{ grid-column: span 6; }
+    .span4{ grid-column: span 4; }
+    .span8{ grid-column: span 8; }
+    .span12{ grid-column: span 12; }
+    @media (max-width: 860px){
+      .span6,.span4,.span8{ grid-column: span 12; }
+    }
+
+    .tile{
+      border-radius: 22px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: 0 12px 30px rgba(31,35,48,.10);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      min-height: 180px;
+    }
+
+    /* Real images */
+    .photoBtn{
+      border:0;
+      padding:0;
+      margin:0;
+      background: transparent;
+      width:100%;
+      height:100%;
+      cursor: zoom-in;
+      display:block;
+    }
+
+    .photo{
+      width:100%;
+      height:100%;
+      min-height: 180px;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.001);
+      transition: transform .25s ease, filter .25s ease;
+    }
+
+    .tile:hover .photo{
+      transform: scale(1.04);
+      filter: saturate(1.1) contrast(1.04);
+    }
+
+    /* Cute caption overlay */
+    .cap{
+      position:absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.95);
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(31,35,48,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .cap small{
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    /* Medal wall */
+    .medals{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .medal{
+      flex: 1 1 140px;
+      padding: 12px 12px 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.92);
+    }
+    .medal small{ color: var(--muted); font-weight: 800; }
+    .medal strong{ display:block; margin-top: 2px; font-weight: 1000; letter-spacing:-0.01em; }
+
+    /* Caption maker */
+    .note{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding: 16px;
+    }
+    textarea{
+      width:100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.95);
+      background: rgba(255,255,255,.85);
+      padding: 12px 12px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.6);
+    }
+    textarea:focus{
+      border-color: rgba(255,138,0,.55);
+      box-shadow: 0 0 0 4px rgba(255,138,0,.18);
+    }
+    button.copyBtn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 950;
+      letter-spacing: .01em;
+      box-shadow: 0 12px 28px rgba(31,35,48,.14);
+      transition: transform .12s ease, opacity .12s ease;
+      color:#fff;
+      background: linear-gradient(135deg, var(--o1), var(--o2));
+    }
+    button.copyBtn:hover{ transform: translateY(-2px); }
+    button.copyBtn:active{ transform: translateY(0px); opacity:.92; }
+
+    /* Lightbox */
+    .lightbox{
+      position: fixed;
+      inset: 0;
+      background: rgba(16,18,24,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 10;
+    }
+    .lightbox.show{ display:flex; }
+    .lbCard{
+      width: min(980px, 95vw);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 22px;
+      overflow:hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .lbTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 12px 14px;
+      font-weight: 950;
+    }
+    .lbTop small{ color: var(--muted); font-weight: 800; }
+    .closeBtn{
+      border:0;
+      cursor:pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 1000;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: 0 10px 24px rgba(31,35,48,.14);
+    }
+    .lbImg{
+      width:100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display:block;
+      background: linear-gradient(135deg, rgba(255,214,165,.35), rgba(255,183,3,.25));
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.95);
+      padding: 12px 14px;
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(31,35,48,.18);
+      font-weight: 900;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      max-width: 92vw;
+      text-align:center;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    footer{
+      margin-top: 14px;
+      text-align:center;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="confetti" id="confetti"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="badge"><span class="dot"></span> Orange Victory Gallery 🍊</div>
+      <div class="badge">🏁 10KM Memories</div>
+    </header>
+
+    <section class="hero">
+      <h1>Juju & Lenai’s<br/>finish-line gallery ✨</h1>
+      <p class="sub">
+        Drop your photos into the <b>images</b> folder, and this page will show them.
+        Click any photo to view it bigger 🧡
+      </p>
+
+      <div class="nav">
+        <a class="btn primary" href="index.html">← Back to Home</a>
+        <a class="btn soft" href="#photos">Jump to Photos 📸</a>
+        <a class="btn ghost" href="#notes">Write a caption 💬</a>
+      </div>
+
+      <!-- ✅ REAL PHOTO SLOTS -->
+      <div class="grid" id="photos">
+        <!-- Change the image names below to match your files in /images -->
+        <div class="tile span6">
+          <button class="photoBtn" data-full="images/photo1.jpg" data-title="Finish-line glow" data-sub="We did it 🏁">
+            <img class="photo" src="img/photo1.jpeg" alt="Photo 1" />
+          </button>
+          <div class="cap"><span>Finish-line glow</span><small>🏁</small></div>
+        </div>
+
+        <div class="tile span6">
+          <button class="photoBtn" data-full="images/photo2.jpg" data-title="Medals moment" data-sub="Shiny + proud 🥇">
+            <img class="photo" src="img/photo2.jpeg" alt="Photo 2" />
+          </button>
+          <div class="cap"><span>Medals moment</span><small>🥇</small></div>
+        </div>
+
+        <div class="tile span8">
+          <button class="photoBtn" data-full="images/photo3.jpg" data-title="Wide vibe" data-sub="Orange energy 🍊">
+            <img class="photo" src="img/photo3.jpeg" alt="Photo 3" />
+          </button>
+          <div class="cap"><span>Wide vibe</span><small>🍊</small></div>
+        </div>
+
+        <div class="tile span4">
+          <button class="photoBtn" data-full="images/photo4.jpg" data-title="Post-run snack" data-sub="Earned it 🍪">
+            <img class="photo" src="img/photo4.jpeg" alt="Photo 4" />
+          </button>
+          <div class="cap"><span>Post-run snack</span><small>🍪</small></div>
+        </div>
+
+        <div class="tile span4">
+          <button class="photoBtn" data-full="images/photo5.jpg" data-title="Candid" data-sub="Pure happiness ✨">
+            <img class="photo" src="img/WhatsApp Image 2026-02-02 at 13.43.24.jpeg" alt="Photo 5" />
+          </button>
+          <div class="cap"><span>Candid</span><small>✨</small></div>
+        </div>
+
+        <div class="tile span8">
+          <button class="photoBtn" data-full="images/photo6.jpg" data-title="Victory pose" data-sub="Legends only 🏆">
+            <img class="photo" src="img/photo1.jpeg" alt="Photo 6" />
+          </button>
+          <div class="cap"><span>Victory pose</span><small>🏆</small></div>
+        </div>
+
+        <!-- Medal Wall -->
+        <div class="tile span12">
+          <div style="padding:16px; height:100%;">
+            <b style="font-weight:1000;">Medal Wall 🏅</b>
+            <p style="margin:8px 0 0; color: var(--muted); font-weight:800; line-height:1.5;">
+              Little flex corner for the legends.
+            </p>
+
+            <div class="medals">
+              <div class="medal"><small>Title</small><strong>10KM FINISHER</strong></div>
+              <div class="medal"><small>Energy</small><strong>UNSTOPPABLE</strong></div>
+              <div class="medal"><small>Vibe</small><strong>ORANGE GLOW</strong></div>
+              <div class="medal"><small>Next goal</small><strong>??? 👀</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caption Maker -->
+        <div class="tile span12" id="notes">
+          <div class="note">
+            <b style="font-weight:1000;">Caption Maker 💬</b>
+            <p style="margin:0; color: var(--muted); font-weight:800; line-height:1.5;">
+              Write a cute caption and copy it to send to them.
+            </p>
+
+            <textarea id="caption">Juju & Lenai finished the Riyadh Marathon 10KM 🏁🍊
+Proud level: 10,000/10,000. Legends only ✨</textarea>
+
+            <button class="copyBtn" id="copyBtn">Copy caption 💌</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        If an image doesn’t show: check the file name + make sure it’s inside the <b>images</b> folder.
+      </footer>
+    </section>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lbCard" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <div class="lbTop">
+        <div>
+          <div id="lbTitle">Photo</div>
+          <small id="lbSub">Click X to close</small>
+        </div>
+        <button class="closeBtn" id="closeBtn">✕ Close</button>
+      </div>
+      <img class="lbImg" id="lbImg" src="" alt="Expanded photo" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied! 💌</div>
+
+  <script>
+    // Confetti
+    const confetti = document.getElementById("confetti");
+    const colors = ["#ff6a00","#ff8a00","#ffb703","#ffd6a5","#fb8500","#f59e0b"];
+    function addChips(count = 34){
+      for(let i=0;i<count;i++){
+        const c = document.createElement("div");
+        c.className = "chip";
+        const size = Math.floor(Math.random()*10) + 7;
+        c.style.width = size + "px";
+        c.style.height = size + "px";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.animationDuration = (Math.random()*6 + 7) + "s";
+        c.style.animationDelay = (Math.random()*-8) + "s";
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.opacity = (Math.random()*0.35 + 0.55).toFixed(2);
+        confetti.appendChild(c);
+      }
+    }
+    addChips(42);
+
+    // Toast
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 1500);
+    }
+
+    // Copy caption
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("caption").value.trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Caption copied 💌");
+      }catch(e){
+        showToast("Copy manually from the box ✨");
+      }
+    });
+
+    // Lightbox logic
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const closeBtn = document.getElementById("closeBtn");
+
+    function openLightbox(src, title, sub){
+      lbImg.src = src;
+      lbTitle.textContent = title || "Photo";
+      lbSub.textContent = sub || "🧡";
+      lightbox.classList.add("show");
+      lightbox.setAttribute("aria-hidden","false");
+    }
+    function closeLightbox(){
+      lightbox.classList.remove("show");
+      lightbox.setAttribute("aria-hidden","true");
+      lbImg.src = "";
+    }
+
+    document.querySelectorAll(".photoBtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.dataset.full, btn.dataset.title, btn.dataset.sub);
+      });
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if(e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
